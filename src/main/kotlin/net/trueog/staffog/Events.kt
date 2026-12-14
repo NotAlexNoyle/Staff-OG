@@ -13,7 +13,14 @@ class Events : Listener {
             // Kick only if this login answered a pending check
             if (it.complete(event.address.hostAddress)) {
                 event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Component.text("IP sent to Staff-Auth"))
+                return
             }
+        }
+        if (!StaffAccess.mayJoin(event.uniqueId, event.address.hostAddress)) {
+            event.disallow(
+                AsyncPlayerPreLoginEvent.Result.KICK_OTHER,
+                Component.text("Sign in to Staff-Auth first, then join from the same network")
+            )
         }
     }
 }

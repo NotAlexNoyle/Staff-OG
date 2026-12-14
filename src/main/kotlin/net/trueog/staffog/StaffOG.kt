@@ -39,6 +39,7 @@ class StaffOG : JavaPlugin() {
             return
         }
 
+        StaffAccess.load(File(dataFolder, "staff.yml"))
         this.server.pluginManager.registerEvents(Events(), this)
 
         val builder = NettyServerBuilder.forPort(Companion.config.port)

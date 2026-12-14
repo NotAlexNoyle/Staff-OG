@@ -7,10 +7,14 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.time.withTimeout
+import net.trueog.staffog.StaffAccess
 import proto.IpCheckReply
 import proto.IpCheckRequest
 import proto.IpCheckerGrpcKt
+import proto.StaffList
+import proto.StaffReply
 import proto.ipCheckReply
+import proto.staffReply
 import java.time.Duration
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
@@ -42,5 +46,10 @@ class IpCheckEndpoint : IpCheckerGrpcKt.IpCheckerCoroutineImplBase() {
         return ipCheckReply {
             this.ip = ip
         }
+    }
+
+    override suspend fun setStaff(request: StaffList): StaffReply {
+        StaffAccess.replace(request)
+        return staffReply {}
     }
 }
